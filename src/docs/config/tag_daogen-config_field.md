@@ -1,187 +1,24 @@
-[Config Home](config.md) | [Docs Home](../../index.md)
+[Config Home](config.md) | [Docs Home](../index.md)
 
 ### &lt;field/&gt; reference <a name="top"/>
 
-This is the reference for 'field' element configuration and its attributes.
+Reference for the `field` element and its attributes, aligned with [daogen-config-1-0.xsd](../../../fj-daogen-base/src/main/resources/config/daogen-config-1-0.xsd) (`1.0.0-rc.11`).
 
-<table width="100%">
-	<tr>
-		<th colspan="2">field attributes quick reference</th>
-	</tr>
-	<tr>
-		<th width="30%">Attribute</th>
-		<th width="70%">Description</th>
-	</tr>
-	<tr>
-		<td><a href="#id">id</a></td>
-		<td>Id of the field</td>
-	</tr>	
-	<tr>
-		<td><a href="#nullable">nullable</a></td>
-		<td>'yes if nullable, 'no' otherwise</td>
-	</tr>
-	<tr>
-		<td><a href="#size">size</a></td>
-		<td>Size of the field</td>
-	</tr>
-	<tr>
-		<td><a href="#sqlType">sqlType</a></td>
-		<td>Sql type of the field (as of java.sql.Types)</td>
-	</tr>
-	<tr>
-		<td><a href="#sqlTypeName">sqlTypeName</a></td>
-		<td>Sql type name (as returned from metadata)</td>
-	</tr>			
-	<tr>
-		<td><a href="#javaType">javaType</a></td>
-		<td>Java type to use for the field</td>
-	</tr>
-	<tr>
-		<td><a href="#structType">structType</a></td>
-		<td>Java type to use for the user type (optional)</td>
-	</tr>	
-</table>
+| Attribute | Required | Default | Example / Values | Description |
+| --- | --- | --- | --- | --- |
+| <a name="id"></a>`id` | No | — | `USERNAME` | ID of the field (base name for getters/setters). |
+| <a name="comments"></a>`comments` | No | — | `User chosen name` | Comment for the field. |
+| <a name="nullable"></a>`nullable` | No | `yes` | `yes` \| `no` | `'yes'` if nullable, `'no'` otherwise. |
+| <a name="size"></a>`size` | No | — | `128` | Size of the field (e.g., `VARCHAR` length). |
+| <a name="sqlType"></a>`sqlType` | No | — | `12` | SQL type code as defined in `java.sql.Types`. |
+| <a name="sqlTypeName"></a>`sqlTypeName` | No | — | `VARCHAR` | SQL type name as returned from JDBC metadata. |
+| <a name="javaType"></a>`javaType` | No | — | `java.lang.String` | Java type to use for the field. |
+| <a name="udt"></a>`udt` | No | `true` | `true` \| `false` | Whether the field is included in user-defined type (`struct`) mapping. |
+| <a name="structType"></a>`structType` | No | — | `some.package.UtUsername` | Overrides the default Java type in user-defined type (`struct`) mapping. |
+| <a name="virtual"></a>`virtual` | No | `false` | `true` \| `false` | Virtual fields are included in the model, but excluded from persistence (CRUD) operations. |
+| <a name="openapiExample"></a>`openapiExample` | No | — | `1` | OpenAPI example value (used by generators such as `MicroProfileSchemaWrapperGenerator`). |
+| <a name="openapiEnumeration"></a>`openapiEnumeration` | No | — | `0,1` | Comma-separated OpenAPI enumeration values (escape literal commas as `{,}`). |
+| <a name="openapiFormat"></a>`openapiFormat` | No | — | `int32` | OpenAPI format value. |
+| <a name="databaseField"></a>`databaseField` | No | `false` | `FIELD_ONE` | Actual database column name when different from `id` (XSD declares `default="false"`, while its annotation notes defaulting to `id` when unset). |
 
-<br/><a href="#top">top</a><br/>
-
-<table>
-	<caption>Attribute <a name="id">id</a></caption>
-	<tr>
-		<th>Default</th>
-		<td>no default</td>
-	</tr>
-	<tr>
-		<th>Example</th>
-		<td>USERNAME</td>
-	</tr>	
-	<tr>
-		<th>Since</th>
-		<td>0.4.1.11</td>
-	</tr>
-</table>
-
-<br/><a href="#top">top</a><br/>
-
-<table>
-	<caption>Attribute <a name="nullable">nullable</a></caption>
-	<tr>
-		<th>Default</th>
-		<td>no default</td>
-	</tr>
-	<tr>
-		<th>Values</th>
-		<td>yes|no</td>
-	</tr>	
-	<tr>
-		<th>Since</th>
-		<td>0.4.1.11</td>
-	</tr>
-</table>
-
-<br/><a href="#top">top</a><br/>
-
-<table>
-	<caption>Attribute <a name="size">size</a></caption>
-	<tr>
-		<th>Default</th>
-		<td>no default</td>
-	</tr>
-	<tr>
-		<th>Example</th>
-		<td>8</td>
-	</tr>	
-	<tr>
-		<th>Since</th>
-		<td>0.4.1.11</td>
-	</tr>
-</table>
-
-<br/><a href="#top">top</a><br/>
-
-<table>
-	<caption>Attribute <a name="sqlType">sqlType</a></caption>
-	<tr>
-		<th>Default</th>
-		<td>no default</td>
-	</tr>
-	<tr>
-		<th>Example</th>
-		<td>12</td>
-	</tr>	
-	<tr>
-		<th>Since</th>
-		<td>0.4.1.11</td>
-	</tr>
-</table>
-
-<br/><a href="#top">top</a><br/>
-
-<table>
-	<caption>Attribute <a name="sqlTypeName">sqlTypeName</a></caption>
-	<tr>
-		<th>Default</th>
-		<td>no default</td>
-	</tr>
-	<tr>
-		<th>Example</th>
-		<td>VARCHAR</td>
-	</tr>	
-	<tr>
-		<th>Since</th>
-		<td>0.4.1.11</td>
-	</tr>
-</table>
-
-<br/><a href="#top">top</a><br/>
-
-<table>
-	<caption>Attribute <a name="javaType">javaType</a></caption>
-	<tr>
-		<th>Default</th>
-		<td>no default</td>
-	</tr>
-	<tr>
-		<th>Example</th>
-		<td>java.lang.String</td>
-	</tr>	
-	<tr>
-		<th>Since</th>
-		<td>0.4.1.11</td>
-	</tr>
-</table>
-
-<br/><a href="#top">top</a><br/>
-
-<table>
-	<caption>Attribute <a name="comments">comments</a></caption>
-	<tr>
-		<th>Default</th>
-		<td>no default</td>
-	</tr>
-	<tr>
-		<th>Example</th>
-		<td>User chosen name</td>
-	</tr>	
-	<tr>
-		<th>Since</th>
-		<td>0.4.1.11</td>
-	</tr>
-</table>
-
-<br/><a href="#top">top</a><br/>
-
-<table>
-	<caption>Attribute <a name="structType">structType</a></caption>
-	<tr>
-		<th>Default</th>
-		<td>no default</td>
-	</tr>
-	<tr>
-		<th>Example</th>
-		<td>some.package.UtUsername</td>
-	</tr>	
-	<tr>
-		<th>Since</th>
-		<td>0.4.1.11</td>
-	</tr>
-</table>
+[top](#top)

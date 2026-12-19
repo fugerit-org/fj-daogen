@@ -8,11 +8,11 @@
 [![javadoc](https://javadoc.io/badge2/org.fugerit.java/fj-daogen-sample/javadoc.svg)](https://javadoc.io/doc/org.fugerit.java/fj-daogen-sample)
 
 *Description* :  
-Sample usage sample of the core library and the maven plugin.
+Sample usage of the core library and the maven plugin.
 
 *Status* :  
 All basic features are implemented.
 
-*Since* : fj-doc 1.0.0
+*Since* : fj-daogen 1.0.0
   
 *Quickstart* : Not meant to be imported, but just as a quickstart and playground.

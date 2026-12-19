@@ -1,182 +1,20 @@
-[Config Home](config.md) | [Docs Home](../../index.md)
+[Config Home](config.md) | [Docs Home](../index.md)
 
 ### &lt;entity/&gt; reference <a name="top"/>
 
-This is the reference for 'entity' element configuration and its attributes.
+Reference for the `entity` element and its attributes, aligned with [daogen-config-1-0.xsd](../../../fj-daogen-base/src/main/resources/config/daogen-config-1-0.xsd) (`1.0.0-rc.11`).
 
-<table width="100%">
-	<tr>
-		<th colspan="2">entity attributes quick reference</th>
-	</tr>
-	<tr>
-		<th width="30%">Attribute</th>
-		<th width="70%">Description</th>
-	</tr>
-	<tr>
-		<td><a href="#id">id</a></td>
-		<td>Id of the entity (usually [[${catalog}].${schema}].${name}</td>
-	</tr>
-	<tr>
-		<td><a href="#catalog">catalog</a></td>
-		<td>Catalog of the entity</td>
-	</tr>	
-	<tr>
-		<td><a href="#schema">schema</a></td>
-		<td>Schema of the entity</td>
-	</tr>		
-	<tr>
-		<td><a href="#name">name</a></td>
-		<td>Name of the entity</td>
-	</tr>
-	<tr>
-		<td><a href="#primaryKey">primaryKey</a></td>
-		<td>Field(s comma separated) included in the primary key</td>
-	</tr>	
-	<tr>
-		<td><a href="#comments">comments</a></td>
-		<td>Comments to the entity (will be included in java comments)</td>
-	</tr>	
-	<tr>
-		<td><a href="#sequenceName">sequenceName</a></td>
-		<td>Sequence used for the entity (If present, overrides <a href="tag_daogen-config.html#default-sequence">Attribute default-sequence in daogen-config</a>)</td>
-	</tr>	
-	<tr>
-		<td><a href="#facadeMode">facadeMode</a></td>
-		<td>Will be used by facade generators for creating the java artifacts</td>
-	</tr>		
-</table>
+| Attribute | Required | Default | Example / Values | Description |
+| --- | --- | --- | --- | --- |
+| <a name="id"></a>`id` | Yes | — | `PUBLIC.FUGERIT.USER` | ID of the entity (usually `[[${catalog}.]${schema}.]${name}`). |
+| <a name="name"></a>`name` | Yes | — | `USER` | Name of the entity (database table name / base Java class name). |
+| <a name="catalog"></a>`catalog` | No | — | `PUBLIC` | Catalog prefix for queries. |
+| <a name="schema"></a>`schema` | No | — | `FUGERIT` | Schema prefix for queries. |
+| <a name="primaryKey"></a>`primaryKey` | No | — | `ID` or `ID_ONE,ID_TWO` | Comma-separated field IDs forming the primary key. |
+| <a name="comments"></a>`comments` | No | — | `Contains users data` | Comments included in generated Java code. |
+| <a name="sequenceName"></a>`sequenceName` | No | [`default-sequence`](tag_daogen-config.md#default-sequence) | `SEQ_USER` | Sequence used for the entity; overrides global `default-sequence`. |
+| <a name="foreignKeys"></a>`foreignKeys` | No | — | `PUBLIC.FUGERIT.USER` | Comma-separated list of referenced entity IDs. |
+| <a name="facadeMode"></a>`facadeMode` | No | `complete` | `complete`, `select`, `insert`, `delete`, `update`, `none` | Comma-separated list of facade operations to generate. |
+| <a name="mapToTable"></a>`mapToTable` | No | — | `USER` | Maps the entity to a different database table name. |
 
-<br/><a href="#top">top</a><br/>
-
-<table>
-	<caption>Attribute <a name="id">id</a></caption>
-	<tr>
-		<th>Default</th>
-		<td>no default</td>
-	</tr>
-	<tr>
-		<th>Example</th>
-		<td>PUBLIC.FUGERIT.USER</td>
-	</tr>	
-	<tr>
-		<th>Since</th>
-		<td>0.4.1.11</td>
-	</tr>
-</table>
-
-<br/><a href="#top">top</a><br/>
-
-<table>
-	<caption>Attribute <a name="catalog">catalog</a></caption>
-	<tr>
-		<th>Default</th>
-		<td>no default</td>
-	</tr>
-	<tr>
-		<th>Example</th>
-		<td>PUBLIC</td>
-	</tr>	
-	<tr>
-		<th>Since</th>
-		<td>0.4.1.11</td>
-	</tr>
-</table>
-
-<br/><a href="#top">top</a><br/>
-
-<table>
-	<caption>Attribute <a name="schema">schema</a></caption>
-	<tr>
-		<th>Default</th>
-		<td>no default</td>
-	</tr>
-	<tr>
-		<th>Example</th>
-		<td>FUGERIT</td>
-	</tr>	
-	<tr>
-		<th>Since</th>
-		<td>0.4.1.11</td>
-	</tr>
-</table>
-
-<br/><a href="#top">top</a><br/>
-
-<table>
-	<caption>Attribute <a name="name">name</a></caption>
-	<tr>
-		<th>Default</th>
-		<td>no default</td>
-	</tr>
-	<tr>
-		<th>Example</th>
-		<td>USER</td>
-	</tr>	
-	<tr>
-		<th>Since</th>
-		<td>0.4.1.11</td>
-	</tr>
-</table>
-
-<br/><a href="#top">top</a><br/>
-
-<table>
-	<caption>Attribute <a name="comments">comments</a></caption>
-	<tr>
-		<th>Default</th>
-		<td>no default</td>
-	</tr>
-	<tr>
-		<th>Example</th>
-		<td>Contains users data</td>
-	</tr>	
-	<tr>
-		<th>Since</th>
-		<td>0.4.1.11</td>
-	</tr>
-</table>
-
-<br/><a href="#top">top</a><br/>
-
-<table>
-	<caption>Attribute <a name="sequenceName">sequenceName</a></caption>
-	<tr>
-		<th>Default</th>
-		<td><a href="tag_daogen-config.html#default-sequence">Attribute default-sequence in daogen-config</a></td>
-	</tr>
-	<tr>
-		<th>Example</th>
-		<td>SEQ_USER</td>
-	</tr>	
-	<tr>
-		<th>Since</th>
-		<td>0.4.1.11</td>
-	</tr>
-</table>
-
-<br/><a href="#top">top</a><br/>
-
-<table>
-	<caption>Attribute <a name="facadeMode">facadeMode</a></caption>
-	<tr>
-		<th>Default</th>
-		<td>complete</td>
-	</tr>
-	<tr>
-		<th>Values</th>
-		<td>
-			<ul>
-			<li>complete</li>
-			<li>select</li>
-			<li>insert</li> 
-			<li>delete</li>
-			<li>update</li>
-			<li>none</li>
-			</ul>
-		</td>
-	</tr>	
-	<tr>
-		<th>Since</th>
-		<td>0.4.1.11</td>
-	</tr>
-</table>
+[top](#top)
