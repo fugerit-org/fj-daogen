@@ -38,3 +38,5 @@ See a [sample daogen-config.xml](src/test/resources/fugerit-daogen-config-sample
 ### For Compare (`--action compare`)
 
 Supported by `DaoGenToolHandler` via `CompareHandler` to compare generated helper files against original sources.
+
+> **Note:** `CompareHandler` currently has known argument bugs (`ARG_FOLDER2` is aliased to `"folder1"` and `ARG_TRY_DELETE_EQUAL` is spelled `"try-delere-equal"`), so treat this action as experimental until fixed in code.

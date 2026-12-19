@@ -442,4 +442,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- only the [release notes](docgen/release-notes.txt) are available.
+- only legacy release notes were available (previously under `docgen/release-notes.txt`, since removed).

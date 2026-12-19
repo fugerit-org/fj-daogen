@@ -19,6 +19,6 @@ Reference for the `field` element and its attributes, aligned with [daogen-confi
 | <a name="openapiExample"></a>`openapiExample` | No | — | `1` | OpenAPI example value (used by generators such as `MicroProfileSchemaWrapperGenerator`). |
 | <a name="openapiEnumeration"></a>`openapiEnumeration` | No | — | `0,1` | Comma-separated OpenAPI enumeration values (escape literal commas as `{,}`). |
 | <a name="openapiFormat"></a>`openapiFormat` | No | — | `int32` | OpenAPI format value. |
-| <a name="databaseField"></a>`databaseField` | No | — | `FIELD_ONE` | Actual database column name when different from `id`. |
+| <a name="databaseField"></a>`databaseField` | No | `false` | `FIELD_ONE` | Actual database column name when different from `id` (XSD declares `default="false"`, while its annotation notes defaulting to `id` when unset). |
 
 [top](#top)
