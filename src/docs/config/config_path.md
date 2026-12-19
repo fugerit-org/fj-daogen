@@ -1,6 +1,6 @@
-[Config Home](config.md) | [Docs Home](../../index.md)
+[Config Home](config.md) | [Docs Home](../index.md)
 
-### Abount config path <a name="top"></a>
+### About config path <a name="top"></a>
 
 Some properties like, for instance
 [generator-catalog](tag_daogen-config.md#generator-catalog)

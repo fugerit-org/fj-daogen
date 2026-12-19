@@ -15,7 +15,7 @@ Allows to include the DAO generation in the maven build lifecycle.
 *Status* :  
 All basic features are implemented.
 
-*Since* : fj-doc 1.1.0
+*Since* : fj-daogen 1.1.0
     
 *Quickstart* :  
 You can find a working example on the [sample](../fj-daogen-sample/README.md) project, especially the [pom.xml](../fj-daogen-sample/pom.xml) file.
@@ -35,7 +35,7 @@ Here is sample code to add to the maven configuration file :
 			<plugin>
 				<groupId>org.fugerit.java</groupId>
 				<artifactId>fj-daogen-maven-plugin</artifactId>
-				<version>${fj-daogens-version}</version>
+				<version>${fj-daogen-version}</version>
 				<executions>
 					<execution>
 						<id>daogen</id>
