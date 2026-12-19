@@ -48,6 +48,7 @@ public class RSEGenerator extends DaogenBasicGenerator {
 
 	@Override
 	public void generateDaogenBody() throws IOException {
+		logger.info( "test generateSerial RSE : {}", this.getJavaFile() );
 		this.addSerialVerUID();
 		String disableSingleton = this.getDaogenConfig().getGeneralProp( DaogenCatalogConstants.GEN_PROP_DISABLE_SINGLETON, DaogenCatalogConstants.GEN_PROP_DISABLE_SINGLETON_DISABLED );
 		log.debug( "{} -> '{}' - check : {}", DaogenCatalogConstants.GEN_PROP_DISABLE_SINGLETON, disableSingleton, !DaogenCatalogConstants.GEN_PROP_DISABLE_SINGLETON_ENABLED.equalsIgnoreCase( disableSingleton ) );
